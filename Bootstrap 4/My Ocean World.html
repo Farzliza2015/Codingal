@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+  <title>Ocean World</title>
+</head>
+
+<body>
+
+  <!-- Blue Navigation Bar -->
+  <nav class="navbar navbar-expand-sm bg-primary navbar-dark">
+    <a class="navbar-brand" href="#">Ocean World</a>
+    <ul class="navbar-nav">
+      <li class="nav-item">
+        <a class="nav-link" href="#home">Home</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#spinners">Loading</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#animals">Sea Animals</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#pages">More Pages</a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Header Section -->
+  <div id="home" class="jumbotron text-center bg-info text-white">
+    <h1>Welcome to Ocean World</h1>
+    <p>Explore amazing sea creatures and ocean habitats!</p>
+  </div>
+
+  <!-- Coloured Loading Spinners -->
+  <div id="spinners" class="container text-center my-4">
+    <h3>Exploring the Ocean...</h3>
+    <div class="spinner-border text-primary"></div>
+    <div class="spinner-border text-info"></div>
+    <div class="spinner-grow text-success"></div>
+    <div class="spinner-grow text-warning"></div>
+  </div>
+
+  <!-- Sea-Animal Cards -->
+  <div id="animals" class="container my-4">
+    <h2 class="text-center mb-4">Meet Our Sea Animals</h2>
+    <div class="row">
+
+      <!-- Dolphin Card -->
+      <div class="col-md-4 mb-3">
+        <div class="card">
+          <div class="card-header bg-primary text-white">Dolphin</div>
+          <div class="card-body">
+            <h5 class="card-title">Bottlenose Dolphin</h5>
+            <p class="card-text">Dolphins are smart and playful ocean mammals that use clicks and whistles to talk.</p>
+            <a href="#pages" class="btn btn-primary">Read More</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sea Turtle Card -->
+      <div class="col-md-4 mb-3">
+        <div class="card">
+          <div class="card-header bg-info text-white">Sea Turtle</div>
+          <div class="card-body">
+            <h5 class="card-title">Green Sea Turtle</h5>
+            <p class="card-text">Sea turtles glide gracefully through warm oceans and can hold their breath for hours.
+            </p>
+            <a href="#pages" class="btn btn-info">Read More</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Octopus Card -->
+      <div class="col-md-4 mb-3">
+        <div class="card">
+          <div class="card-header bg-primary text-white">Octopus</div>
+          <div class="card-body">
+            <h5 class="card-title">Giant Octopus</h5>
+            <p class="card-text">Octopuses have eight arms, three hearts, and can change colour to hide on the sea
+              floor.</p>
+            <a href="#pages" class="btn btn-primary">Read More</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Pagination Section -->
+  <div id="pages" class="container my-5">
+    <ul class="pagination justify-content-center">
+      <li class="page-item disabled"><a class="page-link" href="#">Previous</a></li>
+      <li class="page-item active"><a class="page-link" href="#">1</a></li>
+      <li class="page-item"><a class="page-link" href="#">2</a></li>
+      <li class="page-item"><a class="page-link" href="#">3</a></li>
+      <li class="page-item"><a class="page-link" href="#">Next</a></li>
+    </ul>
+  </div>
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+</body>
+
+</html>
