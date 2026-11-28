@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Helping Tinu with Maths</title>
+</head>
+
+<body>
+    <h1>Maths Helper for Tinu</h1>
+    <p>Tinu finds maths operations tricky, so here are the four basic calculations:</p>
+
+    <p id="add-result"></p>
+    <p id="sub-result"></p>
+    <p id="mul-result"></p>
+    <p id="div-result"></p>
+
+    <script>
+        // Part 1: Make two variables with numbers
+        var num1 = 12;
+        var num2 = 4;
+
+        // Part 2: Add, subtract, multiply, and divide them
+        var sum = num1 + num2;
+        var difference = num1 - num2;
+        var product = num1 * num2;
+        var quotient = num1 / num2;
+
+        // Part 3: Show the four answers on the page
+        document.getElementById("add-result").innerHTML =
+            "Addition (" + num1 + " + " + num2 + ") = " + sum;
+        document.getElementById("sub-result").innerHTML =
+            "Subtraction (" + num1 + " - " + num2 + ") = " + difference;
+        document.getElementById("mul-result").innerHTML =
+            "Multiplication (" + num1 + " * " + num2 + ") = " + product;
+        document.getElementById("div-result").innerHTML =
+            "Division (" + num1 + " / " + num2 + ") = " + quotient;
+    </script>
+</body>
+
+</html>
