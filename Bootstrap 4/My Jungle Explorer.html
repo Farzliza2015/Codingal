@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+    <title>Jungle Explorer</title>
+    <style>
+        body {
+            position: relative;
+        }
+
+        .carousel-item {
+            height: 200px;
+            text-align: center;
+            padding: 70px;
+            color: white;
+            font-size: 30px;
+        }
+
+        .section {
+            height: 300px;
+            padding: 70px;
+        }
+    </style>
+</head>
+
+<body data-spy="scroll" data-target="#nav">
+    <div id="demo" class="carousel slide" data-ride="carousel">
+        <ul class="carousel-indicators">
+            <li data-target="#demo" data-slide-to="0" class="active"></li>
+            <li data-target="#demo" data-slide-to="1"></li>
+            <li data-target="#demo" data-slide-to="2"></li>
+        </ul>
+
+        <div class="carousel-inner">
+            <div class="carousel-item active bg-success">Canopy Walk</div>
+            <div class="carousel-item bg-info">River Safari</div>
+            <div class="carousel-item bg-warning">Waterfall Trek</div>
+        </div>
+
+        <a href="#demo" data-slide="prev" class="carousel-control-prev"><span
+                class="carousel-control-prev-icon"></span></a>
+        <a href="#demo" data-slide="next" class="carousel-control-next"><span
+                class="carousel-control-next-icon"></span></a>
+    </div>
+
+    <nav id="nav" class="navbar bg-dark navbar-dark sticky-top">
+        <ul class="nav nav-pills">
+            <li class="nav-item"><a class="nav-link" href="#canopy">Canopy Walk</a></li>
+            <li class="nav-item"><a class="nav-link" href="#river">River Safari</a></li>
+            <li class="nav-item"><a class="nav-link" href="#waterfall">Waterfall Trek</a></li>
+        </ul>
+    </nav>
+
+    <div id="canopy" class="section bg-success text-white">
+        <h2>Canopy Walk</h2>Walk high in the treetops among monkeys and exotic birds
+    </div>
+    <div id="river" class="section bg-info text-white">
+        <h2>River Safari</h2>Explore winding jungle rivers and spot river wildlife
+    </div>
+    <div id="waterfall" class="section bg-warning">
+        <h2>Waterfall Trek</h2>Hike through dense rainforest trails to hidden waterfalls
+    </div>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+</body>
+
+</html>
