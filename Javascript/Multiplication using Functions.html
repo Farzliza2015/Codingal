@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Multiplication Function</title>
+</head>
+
+<body>
+    <h2>Multiplication Result</h2>
+    <p id="result"></p>
+
+    <script>
+        function multiply(a, b) {
+            if (a === undefined && b === undefined) {
+                a = 7;
+                b = 3;
+            } else if (a === undefined) {
+                a = 6;
+            } else if (b === undefined) {
+                b = 8;
+            }
+
+            document.getElementById("result").innerHTML = "Result: " + (a * b);
+        }
+
+        // Example: only the first number is given, so b defaults to 8 (9 * 8 = 72)
+        multiply(9);
+    </script>
+</body>
+
+</html>
