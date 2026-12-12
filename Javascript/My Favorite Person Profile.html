@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Favourite Person Profile</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <style>
+        body {
+            background-color: #f4f6f9;
+            color: #212529;
+        }
+
+        .profile-wrapper {
+            max-width: 580px;
+        }
+
+        .profile-card {
+            border: 1px solid #e2e6ec;
+            border-radius: 12px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+        }
+
+        .code-box {
+            background-color: #1e2229;
+            color: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container py-5">
+        <div class="mx-auto profile-wrapper">
+            <!-- Bootstrap Profile Card -->
+            <div class="card profile-card mb-4">
+                <div class="card-body p-4">
+                    <span class="badge rounded-pill text-bg-secondary mb-2" id="person-relationship"></span>
+                    <h2 class="h4 fw-semibold mb-3" id="person-name"></h2>
+                    <hr class="my-3" />
+                    <div class="row g-3">
+                        <div class="col-sm-6">
+                            <small class="text-muted d-block">Favourite Activity</small>
+                            <span class="fw-medium" id="person-activity"></span>
+                        </div>
+                        <div class="col-sm-6">
+                            <small class="text-muted d-block">City</small>
+                            <span class="fw-medium" id="person-city"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Code Box -->
+            <div class="card profile-card">
+                <div class="card-body p-4">
+                    <h3 class="h6 text-muted mb-2">favouritePerson Object</h3>
+                    <pre class="code-box mb-0"><code id="code-box"></code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const favouritePerson = {
+            name: "Ahamed Obaid",
+            relationship: "Father",
+            activity: "Reading & History Discussions",
+            city: "Yangon"
+        };
+
+        // Dot notation for name and relationship
+        document.getElementById("person-name").textContent = favouritePerson.name;
+        document.getElementById("person-relationship").textContent = favouritePerson.relationship;
+
+        // Bracket notation for activity and city
+        document.getElementById("person-activity").textContent = favouritePerson["activity"];
+        document.getElementById("person-city").textContent = favouritePerson["city"];
+
+        // Display the object's contents in the code box
+        document.getElementById("code-box").textContent =
+            "const favouritePerson = " + JSON.stringify(favouritePerson, null, 2) + ";";
+    </script>
+</body>
+
+</html>
