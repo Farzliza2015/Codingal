@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Farzeen's Profile & Brands</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <style>
+        body {
+            background-color: #f4f6f9;
+            color: #212529;
+        }
+
+        .page-wrapper {
+            max-width: 640px;
+        }
+
+        .soft-card {
+            border: 1px solid #e2e6ec;
+            border-radius: 12px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+        }
+
+        .code-box {
+            background-color: #1e2229;
+            color: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container py-5">
+        <div class="mx-auto page-wrapper">
+            <!-- Object Facts Card -->
+            <div class="card soft-card mb-4">
+                <div class="card-body p-4">
+                    <span class="badge rounded-pill text-bg-secondary mb-2" id="farzeen-role"></span>
+                    <h2 class="h4 fw-semibold mb-3" id="farzeen-name"></h2>
+                    <small class="text-muted d-block">Hobby</small>
+                    <span class="fw-medium" id="farzeen-hobby"></span>
+                    <hr class="my-3" />
+                    <div class="row g-3">
+                        <div class="col-sm-6">
+                            <small class="text-muted d-block">First Colour (Index 0)</small>
+                            <span class="fw-medium" id="first-colour"></span>
+                        </div>
+                        <div class="col-sm-6">
+                            <small class="text-muted d-block">Joined Colours (.join())</small>
+                            <span class="fw-medium" id="joined-colours"></span>
+                        </div>
+                        <div class="col-sm-6">
+                            <small class="text-muted d-block">Removed Last Colour (.pop())</small>
+                            <span class="fw-medium" id="popped-colour"></span>
+                        </div>
+                        <div class="col-sm-6">
+                            <small class="text-muted d-block">Updated List After .pop()</small>
+                            <span class="fw-medium" id="remaining-colours"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Output & Object/Array Summary Box -->
+            <div class="card soft-card">
+                <div class="card-body p-4">
+                    <h3 class="h6 text-muted mb-2">Farzeen's Data & Array Results</h3>
+                    <pre class="code-box mb-0"><code id="summary-box"></code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 1. Store facts in an object
+        const farzeenFacts = {
+            name: "Farzeen Ahamed",
+            role: "Sweetly Yours Brand Co-Founder & Designer",
+            hobby: "Creating products that bring joy and comfort to people's lives",
+        };
+
+        // 2. Store favourite colours in an array
+        const favouriteColours = ["Burgundy", "Charcoal", "Ivory", "Butter Yellow"];
+
+        // Read object values by key
+        document.getElementById("farzeen-name").textContent = farzeenFacts.name;
+        document.getElementById("farzeen-role").textContent = farzeenFacts["role"];
+        document.getElementById("farzeen-hobby").textContent = farzeenFacts["hobby"];
+
+        // Read a value by index number
+        const firstColour = favouriteColours[0];
+        document.getElementById("first-colour").textContent = firstColour;
+
+        // Join array values into one line with join()
+        const joinedLine = favouriteColours.join(" · ");
+        document.getElementById("joined-colours").textContent = joinedLine;
+
+        // Remove the last value with pop() and check the new list
+        const removedColour = favouriteColours.pop();
+        document.getElementById("popped-colour").textContent = removedColour;
+        document.getElementById("remaining-colours").textContent = favouriteColours.join(", ");
+
+        // Display summary inside the code box
+        document.getElementById("summary-box").textContent =
+            "farzeenFacts = " + JSON.stringify(farzeenFacts, null, 2) +
+            "\n\nFirst colour [0]: " + firstColour +
+            "\nJoined line (.join()): " + joinedLine +
+            "\nPopped value (.pop()): " + removedColour +
+            "\nNew array after .pop(): " + JSON.stringify(favouriteColours);
+    </script>
+</body>
+
+</html>
