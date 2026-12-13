@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+
+<body style="text-align:center;background:aliceblue">
+    <h1>My Game Profile</h1>
+   tton onclick="show()">Show Profile</button>
+<div id="p"></div>
+
+<script>
+    function show() {
+        let n = "Alex", s = 75, h = 100, b = null, t;
+        let r = s >= 80 ? "Gold" : s >= 50 ? "Silver" : "Bronze";
+        let x = new Date().getHours();
+        let g = x < 12 ? "Good Morning" : x < 17 ? "Good Afternoon" : "Good Evening";
+        document.getElementById("p").innerHTML =
+            `Name: ${n}<br>Score: ${s}/${h}<br>Top Score: ${s == h}<br>Rank: ${r}<br>Greeting: ${g}<br>Stars: ${"* "
+    }
+</script>
+</body>
+</html>
