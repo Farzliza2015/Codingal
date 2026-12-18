@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweetly Yours | Beauty · Lifestyle · More</title>
+
+    <style>
+        :root {
+            --burgundy: #74152f;
+            --dark-burgundy: #570d23;
+            --cream: #fff8f2;
+            --pink: #f6e5e0;
+            --rose: #e8c8bf;
+            --text: #38262b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--cream);
+            color: var(--text);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        /* Announcement */
+
+        .announcement {
+            background: var(--dark-burgundy);
+            color: white;
+            text-align: center;
+            padding: 11px;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+        }
+
+        /* Navigation */
+
+        header {
+            height: 78px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+            background: #fffaf6;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .logo {
+            color: var(--burgundy);
+            font-family: Georgia, serif;
+            font-style: italic;
+            font-size: 34px;
+        }
+
+        .logo small {
+            display: block;
+            font-family: Arial, sans-serif;
+            font-style: normal;
+            font-size: 9px;
+            letter-spacing: 3px;
+            text-align: center;
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+            font-size: 13px;
+        }
+
+        nav a:hover {
+            color: var(--burgundy);
+        }
+
+        .cart {
+            padding: 10px 18px;
+            border: 1px solid var(--burgundy);
+            background: transparent;
+            color: var(--burgundy);
+            border-radius: 30px;
+        }
+
+        /* Hero */
+
+        .hero {
+            display: grid;
+            grid-template-columns: 0.85fr 1.15fr;
+            background: var(--pink);
+            min-height: 570px;
+            overflow: hidden;
+        }
+
+        .hero-text {
+            padding: 85px 5vw 70px 9vw;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .eyebrow {
+            color: var(--burgundy);
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            color: var(--burgundy);
+            font-family: Georgia, serif;
+            font-style: italic;
+            font-size: clamp(48px, 6vw, 76px);
+            line-height: 1;
+            margin: 25px 0;
+        }
+
+        .hero p {
+            color: #634c51;
+            font-size: 15px;
+            line-height: 1.8;
+            max-width: 350px;
+            margin-bottom: 25px;
+        }
+
+        .button {
+            display: inline-block;
+            background: var(--burgundy);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 30px;
+            font-size: 12px;
+            width: fit-content;
+            transition: 0.3s;
+        }
+
+        .button:hover {
+            background: transparent;
+            color: var(--burgundy);
+            border: 1px solid var(--burgundy);
+        }
+
+        .hero-image {
+            min-height: 570px;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Category images */
+
+        .categories {
+            padding: 25px 3%;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .category {
+            height: 245px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+
+        .category img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .category:hover img {
+            transform: scale(1.06);
+        }
+
+        .category:after {
+            content: "";
+            position: absolute;
+            inset: 40% 0 0;
+            background: linear-gradient(transparent, #2c1119aa);
+        }
+
+        .category-title {
+            position: absolute;
+            bottom: 18px;
+            right: 18px;
+            z-index: 2;
+            color: white;
+            font-family: Georgia, serif;
+            font-size: 25px;
+            text-align: right;
+        }
+
+        /* Product collection */
+
+        .collection {
+            padding: 85px 6%;
+            text-align: center;
+        }
+
+        .collection h2,
+        .story h2 {
+            color: var(--burgundy);
+            font-family: Georgia, serif;
+            font-weight: normal;
+            font-size: 45px;
+            margin: 17px 0;
+        }
+
+        .intro {
+            color: #806b6e;
+            font-size: 14px;
+            line-height: 1.8;
+            max-width: 520px;
+            margin: auto;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 45px;
+        }
+
+        .product {
+            background: white;
+            padding: 12px 12px 22px;
+            border: 1px solid #eadbd5;
+            transition: 0.3s;
+        }
+
+        .product:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px #68223a15;
+        }
+
+        .product img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+        }
+
+        .product h3 {
+            color: var(--burgundy);
+            font-family: Georgia, serif;
+            font-size: 23px;
+            font-weight: normal;
+            margin: 18px 0 8px;
+        }
+
+        .product p {
+            color: #806b6e;
+            font-size: 12px;
+            line-height: 1.7;
+            min-height: 40px;
+        }
+
+        .sizes {
+            color: #947c80;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            margin: 14px;
+        }
+
+        .add-button {
+            border: 1px solid var(--burgundy);
+            background: transparent;
+            color: var(--burgundy);
+            padding: 11px 18px;
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+
+        .add-button:hover {
+            background: var(--burgundy);
+            color: white;
+        }
+
+        /* Our story */
+
+        .story {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            background: #f5e5df;
+        }
+
+        .story-text {
+            padding: 75px 8%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .story-text p {
+            color: #6c555a;
+            font-size: 14px;
+            line-height: 1.9;
+            margin-bottom: 18px;
+        }
+
+        .story-image img {
+            width: 100%;
+            height: 100%;
+            min-height: 410px;
+            object-fit: cover;
+        }
+
+        /* Brand values */
+
+        .values {
+            padding: 80px 7%;
+            text-align: center;
+        }
+
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px;
+            margin-top: 40px;
+        }
+
+        .value {
+            border-top: 1px solid #eadbd5;
+            padding: 25px 15px;
+        }
+
+        .value h3 {
+            color: var(--burgundy);
+            font-family: Georgia, serif;
+            font-weight: normal;
+            font-size: 23px;
+        }
+
+        .value p {
+            color: #806b6e;
+            font-size: 12px;
+            line-height: 1.8;
+            margin-top: 12px;
+        }
+
+        /* Newsletter */
+
+        .newsletter {
+            background: var(--dark-burgundy);
+            color: white;
+            text-align: center;
+            padding: 65px 20px;
+        }
+
+        .newsletter h2 {
+            font-family: Georgia, serif;
+            font-size: 36px;
+            font-weight: normal;
+            margin-bottom: 12px;
+        }
+
+        .newsletter p {
+            color: #f0dce0;
+            font-size: 13px;
+        }
+
+        .signup {
+            display: flex;
+            max-width: 450px;
+            margin: 25px auto;
+            gap: 8px;
+        }
+
+        .signup input {
+            flex: 1;
+            min-width: 0;
+            padding: 15px;
+            border: none;
+            border-radius: 30px;
+        }
+
+        .signup button {
+            background: #f4e4d8;
+            color: var(--dark-burgundy);
+            border: none;
+            padding: 0 23px;
+            border-radius: 30px;
+        }
+
+        /* Footer */
+
+        footer {
+            background: var(--cream);
+            padding: 40px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        footer p {
+            color: #806b6e;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 22px;
+            color: var(--burgundy);
+            font-size: 12px;
+        }
+
+        /* Mobile */
+
+        @media(max-width: 800px) {
+            nav {
+                display: none;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-text {
+                padding: 65px 8%;
+            }
+
+            .hero-image {
+                min-height: 350px;
+            }
+
+            .categories,
+            .products {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .story {
+                grid-template-columns: 1fr;
+            }
+
+            .value-grid {
+                grid-template-columns: 1fr;
+            }
+
+            footer {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media(max-width: 480px) {
+            .logo {
+                font-size: 27px;
+            }
+
+            .category {
+                height: 175px;
+            }
+
+            .product img {
+                height: 190px;
+            }
+
+            .collection h2,
+            .story h2 {
+                font-size: 35px;
+            }
+
+            .signup {
+                flex-direction: column;
+            }
+
+            .signup button {
+                padding: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="announcement">
+        A little beauty, a little joy — made to brighten your everyday ♡
+    </div>
+
+    <header>
+        <a href="#" class="logo">
+            Sweetly Yours
+            <small>BEAUTY · LIFESTYLE · MORE</small>
+        </a>
+
+        <nav>
+            <a href="#shop">Shop</a>
+            <a href="#story">Our Story</a>
+            <a href="#journal">Journal</a>
+            <a href="#values">Our Promise</a>
+        </nav>
+
+        <button class="cart" onclick="showBag()">
+            Bag (<span id="cart-count">0</span>)
+        </button>
+    </header>
+
+    <main>
+
+        <!-- HERO SECTION -->
+
+        <section class="hero">
+            <div class="hero-text">
+                <div class="eyebrow">A little beauty for every day</div>
+
+                <h1>
+                    Glow brighter.<br>
+                    Dream bigger.
+                </h1>
+
+                <p>
+                    Skincare for your soft, sweet, confident era.
+                    Meet the first Sweetly Yours collection —
+                    thoughtful essentials made to feel lovely
+                    in your daily routine.
+                </p>
+
+                <a href="#shop" class="button">
+                    Shop the Collection →
+                </a>
+            </div>
+
+            <div class="hero-image">
+                <img src="sweetly_yours_site_assets/hero-products.jpg" alt="Sweetly Yours skincare collection">
+            </div>
+        </section>
+
+        <!-- CATEGORY SECTION -->
+
+        <section class="categories">
+
+            <a href="#shop" class="category">
+                <img src="sweetly_yours_site_assets/cloud-cream.jpg" alt="Skincare">
+                <span class="category-title">Skincare</span>
+            </a>
+
+            <a href="#shop" class="category">
+                <img src="sweetly_yours_site_assets/fresh-start.jpg" alt="Daily care">
+                <span class="category-title">Daily Care</span>
+            </a>
+
+            <a href="#shop" class="category">
+                <img src="sweetly_yours_site_assets/sunny-days.jpg" alt="Sun care">
+                <span class="category-title">Sun Care</span>
+            </a>
+
+            <a href="#story" class="category">
+                <img src="sweetly_yours_site_assets/brand-story.jpg" alt="Sweetly Yours gifts">
+                <span class="category-title">Little Gifts</span>
+            </a>
+
+        </section>
+
+        <!-- PRODUCTS -->
+
+        <section class="collection" id="shop">
+
+            <div class="eyebrow">The first collection</div>
+
+            <h2>Your daily dose of lovely</h2>
+
+            <p class="intro">
+                Four feel-good skincare essentials designed
+                to make your everyday routine a little more special.
+            </p>
+
+            <div class="products">
+
+                <article class="product">
+                    <img src="sweetly_yours_site_assets/cloud-cream.jpg" alt="Cloud Cream moisturiser">
+
+                    <h3>Cloud Cream</h3>
+
+                    <p>
+                        A lightweight daily moisturiser for soft,
+                        hydrated-feeling skin.
+                    </p>
+
+                    <div class="sizes">30 ml · 50 ml</div>
+
+                    <button class="add-button" onclick="addToBag('Cloud Cream')">
+                        Discover Product
+                    </button>
+                </article>
+
+                <article class="product">
+                    <img src="sweetly_yours_site_assets/fresh-start.jpg" alt="Fresh Start cleanser">
+
+                    <h3>Fresh Start</h3>
+
+                    <p>
+                        A gentle, hydrating cleanser for your
+                        everyday reset.
+                    </p>
+
+                    <div class="sizes">100 ml · 200 ml</div>
+
+                    <button class="add-button" onclick="addToBag('Fresh Start')">
+                        Discover Product
+                    </button>
+                </article>
+
+                <article class="product">
+                    <img src="sweetly_yours_site_assets/sunny-days.jpg" alt="Sunny Days sunscreen">
+
+                    <h3>Sunny Days</h3>
+
+                    <p>
+                        A smooth, creamy daily sunscreen in a
+                        minimalist butter-yellow tube.
+                    </p>
+
+                    <div class="sizes">40 ml · 80 ml</div>
+
+                    <button class="add-button" onclick="addToBag('Sunny Days')">
+                        Discover Product
+                    </button>
+                </article>
+
+                <article class="product">
+                    <img src="sweetly_yours_site_assets/dew-drop.jpg" alt="Dew Drop serum mist">
+
+                    <h3>Dew Drop</h3>
+
+                    <p>
+                        A refreshing serum mist for a light
+                        touch of hydration.
+                    </p>
+
+                    <div class="sizes">50 ml · 100 ml</div>
+
+                    <button class="add-button" onclick="addToBag('Dew Drop')">
+                        Discover Product
+                    </button>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- OUR STORY -->
+
+        <section class="story" id="story">
+
+            <div class="story-text">
+
+                <div class="eyebrow">A little about us</div>
+
+                <h2>Our Story</h2>
+
+                <p>
+                    Sweetly Yours is more than a beauty brand.
+                    It's a little reminder to care for yourself,
+                    enjoy the everyday rituals and chase your dreams —
+                    every single day.
+                </p>
+
+                <p>
+                    Starting in Myanmar, we're growing one thoughtful
+                    step at a time, with a dream to share a little
+                    sweetness with the world.
+                </p>
+
+                <a href="#values" class="button">
+                    Discover More →
+                </a>
+
+            </div>
+
+            <div class="story-image">
+                <img src="sweetly_yours_site_assets/brand-story.jpg" alt="Sweetly Yours gift packaging">
+            </div>
+
+        </section>
+
+        <!-- BRAND VALUES -->
+
+        <section class="values" id="values">
+
+            <div class="eyebrow">The Sweetly Yours feeling</div>
+
+            <h2 style="font-family:Georgia;color:#74152f;font-weight:normal;font-size:42px;margin-top:15px">
+                Made with care, made for you
+            </h2>
+
+            <div class="value-grid">
+
+                <div class="value">
+                    <h3>Thoughtful Essentials</h3>
+                    <p>
+                        Simple, considered products designed
+                        to fit into real routines.
+                    </p>
+                </div>
+
+                <div class="value">
+                    <h3>Joy in the Details</h3>
+                    <p>
+                        From the colours to the textures,
+                        every detail should feel special.
+                    </p>
+                </div>
+
+                <div class="value">
+                    <h3>Growing with Care</h3>
+                    <p>
+                        A Myanmar-founded dream with a
+                        long-term vision to reach the world.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- NEWSLETTER -->
+
+        <section class="newsletter" id="journal">
+
+            <h2>Join Our Sweet Family ♡</h2>
+
+            <p>
+                Be the first to know about new launches,
+                special offers and more!
+            </p>
+
+            <form class="signup" onsubmit="subscribe(event)">
+                <input type="email" placeholder="Your email address" required>
+                <button type="submit">SUBSCRIBE</button>
+            </form>
+
+            <p id="thanks"></p>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div>
+            <a href="#" class="logo">Sweetly Yours</a>
+            <p>BEAUTY · LIFESTYLE · MORE</p>
+            <p>Glow brighter. Dream bigger ♡</p>
+        </div>
+
+        <div class="footer-links">
+            <a href="#shop">Shop</a>
+            <a href="#story">Our Story</a>
+            <a href="#values">Values</a>
+            <a href="mailto:hello@sweetlyyours.example">Contact</a>
+        </div>
+
+        <p>
+            © 2026 Sweetly Yours.<br>
+            All rights reserved.
+        </p>
+
+    </footer>
+
+    <script>
+        let bag = [];
+
+        function addToBag(product) {
+            bag.push(product);
+
+            document.getElementById("cart-count").textContent = bag.length;
+
+            alert(product + " added to your bag ♡");
+        }
+
+        function showBag() {
+            if (bag.length === 0) {
+                alert("Your bag is waiting for something lovely ♡");
+            } else {
+                alert(
+                    "Your bag contains:\n" +
+                    bag.join("\n") +
+                    "\n\nCheckout is not connected yet."
+                );
+            }
+        }
+
+        function subscribe(event) {
+            event.preventDefault();
+
+            document.getElementById("thanks").textContent =
+                "Thank you for joining our Sweet Family ♡";
+
+            event.target.reset();
+        }
+    </script>
+
+</body>
+
+</html>

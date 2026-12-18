@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>My Digital Zoo Manager</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: aliceblue;
+            text-align: center;
+            color: #222222;
+        }
+
+        h1 {
+            color: darkgreen;
+        }
+
+        #zoo {
+            width: 440px;
+            border: 3px solid darkgreen;
+            border-radius: 12px;
+            background-color: white;
+            margin: 20px auto;
+            padding: 15px;
+        }
+
+        .zone {
+            border: 2px solid seagreen;
+            border-radius: 8px;
+            margin: 10px;
+            padding: 12px;
+            background-color: #f0fff0;
+            text-align: left;
+        }
+
+        .animal {
+            font-weight: bold;
+            color: darkorange;
+        }
+
+        .controls {
+            margin: 15px auto;
+        }
+
+        button {
+            background-color: darkgreen;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: seagreen;
+        }
+
+        #resetBtn {
+            background-color: #555555;
+        }
+
+        #output {
+            width: 440px;
+            border: 2px dashed darkgreen;
+            border-radius: 10px;
+            background-color: #ffffff;
+            margin: 20px auto;
+            padding: 12px;
+            text-align: left;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>My Digital Zoo Manager</h1>
+
+    <p>
+        Use JavaScript and the DOM to explore animals, zones, parent nodes,
+        child nodes, sibling nodes, and dynamic elements.
+    </p>
+
+    <div id="zoo">
+
+        <div class="zone" id="lionZone">
+            <h2>Lion Zone</h2>
+            <p>Animal: <span class="animal">Lion</span></p>
+            <p>Habitat: Savanna</p>
+        </div>
+
+        <div class="zone" id="elephantZone">
+            <h2>Elephant Zone</h2>
+            <p>Animal: <span class="animal">Elephant</span></p>
+            <p>Habitat: Grassland</p>
+        </div>
+
+        <div class="zone" id="pandaZone">
+            <h2>Panda Zone</h2>
+            <p>Animal: <span class="animal">Panda</span></p>
+            <p>Habitat: Bamboo Forest</p>
+        </div>
+
+        <div class="zone" id="penguinZone">
+            <h2>Penguin Zone</h2>
+            <p>Animal: <span class="animal">Penguin</span></p>
+            <p>Habitat: Ice Coast</p>
+        </div>
+
+        <div class="zone" id="giraffeZone">
+            <h2>Giraffe Zone</h2>
+            <p>Animal: <span class="animal">Giraffe</span></p>
+            <p>Habitat: Open Plains</p>
+        </div>
+
+    </div>
+
+    <div class="controls">
+        <button onclick="manageZoo()">Manage Zoo</button>
+        <button onclick="addNewZone()">Add New Zone</button>
+        <button id="resetBtn" onclick="resetZoo()">Reset Zoo</button>
+    </div>
+
+    <div id="output">
+        Zoo information will appear here.
+    </div>
+
+    <script>
+        let extraZoneCount = 0;
+
+        function manageZoo() {
+            // HTML DOM: Selecting elements from the webpage
+            let zoo = document.getElementById("zoo");
+            let lionZone = document.getElementById("lionZone");
+            let pandaZone = document.getElementById("pandaZone");
+            let output = document.getElementById("output");
+            let allZones = zoo.children;
+
+            // The DOM Tree: Parent and Child Nodes
+            let parentNodeName = lionZone.parentNode.id;
+            let totalZones = allZones.length;
+            let firstChildZone = zoo.firstElementChild.id;
+            let secondChildZone = allZones[1].id;
+            let lastChildZone = zoo.lastElementChild.id;
+
+            // Sibling Nodes
+            let nextSiblingZone = lionZone.nextElementSibling.id;
+            let previousSiblingZone = pandaZone.previousElementSibling.id;
+
+            // Types of Nodes
+            let elementNodeType = lionZone.nodeType;
+            let elementNodeName = lionZone.nodeName;
+            let textNodeType = lionZone.firstChild.nodeType;
+
+            // Loop through all zones to update colors and headings
+            let colors = ["#fff3cd", "#d1ecf1", "#f8d7da", "#e2e3ff", "#e6f4ea"];
+
+            for (let i = 0; i < allZones.length; i++) {
+                allZones[i].style.backgroundColor = colors[i % colors.length];
+                let heading = allZones[i].querySelector("h2");
+                if (!heading.innerHTML.startsWith("Updated ")) {
+                    heading.innerHTML = "Updated " + heading.innerHTML;
+                }
+            }
+
+            output.innerHTML =
+                "<strong>DOM Tree Information:</strong><br>" +
+                "Parent of Lion Zone: " + parentNodeName + "<br>" +
+                "Total animal zones inside #zoo: " + totalZones + "<br>" +
+                "First element child of Zoo: " + firstChildZone + "<br>" +
+                "Second child of Zoo: " + secondChildZone + "<br>" +
+                "Last element child of Zoo: " + lastChildZone + "<br><br>" +
+
+                "<strong>Sibling Node Information:</strong><br>" +
+                "Next sibling of Lion Zone: " + nextSiblingZone + "<br>" +
+                "Previous sibling of Panda Zone: " + previousSiblingZone + "<br><br>" +
+
+                "<strong>Types of Nodes:</strong><br>" +
+                "Lion Zone node name: " + elementNodeName + "<br>" +
+                "Lion Zone element node type: " + elementNodeType + " (Element)<br>" +
+                "Lion Zone first child node type: " + textNodeType + " (Text/Whitespace)<br><br>" +
+
+                "<strong>DOM Update:</strong><br>" +
+                "All " + totalZones + " animal zone headings and background colours were updated using JavaScript.";
+        }
+
+        function addNewZone() {
+            let zoo = document.getElementById("zoo");
+            let output = document.getElementById("output");
+
+            let extraAnimals = [
+                { name: "Tiger", habitat: "Rainforest" },
+                { name: "Koala", habitat: "Eucalyptus Forest" },
+                { name: "Zebra", habitat: "Savanna" },
+                { name: "Monkey", habitat: "Jungle" }
+            ];
+
+            let chosen = extraAnimals[extraZoneCount % extraAnimals.length];
+            extraZoneCount++;
+
+            // Create a new element node and add it to #zoo
+            let newZone = document.createElement("div");
+            newZone.className = "zone extra-zone";
+            newZone.id = chosen.name.toLowerCase() + "Zone" + extraZoneCount;
+
+            newZone.innerHTML =
+                "<h2>" + chosen.name + " Zone</h2>" +
+                "<p>Animal: <span class=\"animal\">" + chosen.name + "</span></p>" +
+                "<p>Habitat: " + chosen.habitat + "</p>";
+
+            zoo.appendChild(newZone);
+
+            output.innerHTML =
+                "<strong>New Zone Added:</strong><br>" +
+                "Created <code>#" + newZone.id + "</code> with <code>createElement()</code> and added it using <code>appendChild()</code>.<br>" +
+                "Total zones now: " + zoo.children.length;
+        }
+
+        function resetZoo() {
+            let zoo = document.getElementById("zoo");
+            let output = document.getElementById("output");
+
+            // Remove any dynamically added zones
+            let extraZones = document.querySelectorAll(".extra-zone");
+            for (let i = 0; i < extraZones.length; i++) {
+                extraZones[i].remove();
+            }
+            extraZoneCount = 0;
+
+            // Restore original colors and headings
+            let remainingZones = zoo.children;
+            for (let i = 0; i < remainingZones.length; i++) {
+                remainingZones[i].style.backgroundColor = "#f0fff0";
+                let heading = remainingZones[i].querySelector("h2");
+                heading.innerHTML = heading.innerHTML.replace("Updated ", "");
+            }
+
+            output.innerHTML = "Zoo has been reset to its original state.";
+        }
+    </script>
+
+</body>
+
+</html>
