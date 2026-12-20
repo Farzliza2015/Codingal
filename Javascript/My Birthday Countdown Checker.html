@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Zara's Birthday Countdown</title>
+
+    <style>
+  body {
+    font-family: Garamond, sans serif;
+    background: linear-gradient(to top, maroon, #f0e6df, maroon, #f0e6df, maroon);
+    color: #500707;
+    max-width: 640px;
+    margin: 40px auto;
+    padding: 0 16px;
+  }
+
+  h1 {
+    color: #4e0303;
+    margin-bottom: 20px;
+  }
+
+  #part1, #part2, #part3, #part4 {
+    background: lightgray;
+    border-left: 4px solid #4d2525;
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin-bottom: 14px;
+    box-shadow: 0 5px 6px rgba(59, 5, 5, 0.837);
+  }
+</style>
+
+</head>
+
+<body>
+    <h1>Zara's Birthday Countdown Checker</h1>
+
+    <div id="part1"></div>
+    <div id="part2"></div>
+    <div id="part3"></div>
+    <div id="part4"></div>
+
+    <script>
+        // Part 1: null vs. undefined
+        let giftIdea = null;     // intentionally empty
+        let cakeFlavour = "Chocolate";         // never set
+
+        document.getElementById("part1").innerHTML =
+            "<strong>Party Details</strong><br>" +
+            "Gift idea: " + giftIdea + "<br>" +
+            "Cake flavour: " + cakeFlavour;
+
+        // Part 2: Greeting by hour
+        let hour = new Date().getHours();
+        let greeting;
+
+        if (hour < 12) {
+            greeting = "Good morning!";
+        } else if (hour < 18) {
+            greeting = "Good afternoon!";
+        } else {
+            greeting = "Good evening!";
+        }
+
+        document.getElementById("part2").innerHTML =
+            "<br>" + greeting + " Ready to check Zara's countdown?";
+
+        // Part 3: Days left message
+        let daysLeft = 3; // try changing to 0, 1, or 3
+        let statusMessage;
+
+        if (daysLeft == 0) {
+            statusMessage = "Today is Zara's birthday!";
+        } else if (daysLeft == 1) {
+            statusMessage = "Only 1 day left until Zara's birthday!";
+        } else {
+            statusMessage = daysLeft + " days left until Zara's birthday.";
+        }
+
+        document.getElementById("part3").innerHTML =
+            "<br>" + statusMessage;
+
+        // Part 4: Countdown with a while loop
+        let counter = daysLeft;
+        let countdownText = "<br><strong>Countdown</strong><br>";
+
+        while (counter > 0) {
+            countdownText = countdownText + counter + "...<br>";
+            counter = counter - 1;
+        }
+        countdownText = countdownText + "It's party time!";
+
+        document.getElementById("part4").innerHTML = countdownText;
+    </script>
+</body>
+
+</html>
