@@ -1,0 +1,25 @@
+<html>
+
+<body style="background: lavender ; color : purple">
+
+    <h2>Playlist Sorter</h2>
+    <button onclick="s. sort(); n. innerHTML=s">A-Z</button>
+    <button onclick="s.sort().reverse() ;n. innerHTML=s">Z-A</button>
+    <p id="n"></p>
+
+    <button onclick="p. sort((a, b)=>a-b);c.innerHTML=p">Least Plays</button>
+    <button onclick="p.sort((a, b)=>b-a);c.innerHTML=p">Most Plays</button>
+    <p id="c"></p>
+
+    <button onclick="1.innerHTML=p.map(x=>x+' plays')">Add label</button>
+    <p id="1"></p>
+
+    <script>
+        let s = ["Zoom", "Bounce", "Glow", "Rush", "Spark"];
+        let p = [320, 85, 210, 50, 175];
+        n.innerHTML = s;
+        c.innerHTML = p;
+    </script>
+
+</body>
+</html>
