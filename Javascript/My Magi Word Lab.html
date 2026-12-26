@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+    <body style="background: lightyellow; color :darkorange">
+        <h1>My Magic Word Lab</h1>
+    
+        <h3>1. Types</h3>
+        <button onclick="a.innerText=typeof 42+', '+typeof 'Alex'+', '+typeof true">Check</button>
+        <p id="a"></p>
+    
+        <h3>2. Convert</h3>
+        <input id="n" placeholder="Enter value">
+        <button onclick="b.innerText=String(n.value)+' : string'">String</button>
+        <button onclick="b. innerText=Number (n. value)+' : number'">Number</button>
+        <p id="b"></p>
+    
+        <h3>3. Find and Replace</h3>
+        <input id="f" placeholder="Find">
+        <input id="r" placeholder="Replace">
+        <button onclick="c.innerText='Position: '+s. search(f. value)">Find</button>
+        <button onclick="c.innerText=s.replace(f.value, r.value)">Replace</button>
+        <p id="c"></p>
+
+        <h3>4. Try Catch</h3>
+         <input id="d" placeholder="Enter Number"   
+         <button onclick="try{if(d.value === ''||isNaN(d.value))throw 'Invalid!';e.innerText=100/d.value}c
+        <p id="e"></p>
+
+<script>
+    let s = "The dragon flew over the big castle.";
+    </script>
+</button>
+    </body>
+</html>
