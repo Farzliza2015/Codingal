@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Superhero Card Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            text-align: center;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #1e3a5f;
+        }
+
+        button {
+            background-color: #1e3a5f;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-bottom: 25px;
+        }
+
+        button:hover {
+            background-color: #2b5282;
+        }
+
+        #card-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .card {
+            background-color: white;
+            border: 2px solid #1e3a5f;
+            border-radius: 10px;
+            width: 240px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: left;
+        }
+
+        .card h2 {
+            color: #1e3a5f;
+            margin-top: 0;
+        }
+
+        .card p {
+            color: #333;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Superhero Card Generator</h1>
+    <button id="generate-btn">Generate Superhero Cards</button>
+
+    <div id="card-container"></div>
+
+    <script>
+        // 1. Create the Superhero class (the blueprint)
+        class Superhero {
+            // 2. Constructor receives values and stores them with 'this'
+            constructor(name, power, mission) {
+                this.name = name;
+                this.power = power;
+                this.mission = mission;
+            }
+
+            // 3. Class method that returns HTML for each card
+            describeHero() {
+                return `
+          <div class="card">
+            <h2>${this.name}</h2>
+            <p><strong>Power:</strong> ${this.power}</p>
+            <p><strong>Mission:</strong> ${this.mission}</p>
+          </div>
+        `;
+            }
+        }
+
+        // 4. Create multiple superhero objects using the 'new' keyword
+        const hero1 = new Superhero(
+            "Solar Spark",
+            "Controls sunlight and heat",
+            "Protect the city's solar grid"
+        );
+
+        const hero2 = new Superhero(
+            "Aqua Pulse",
+            "Commands ocean waves",
+            "Keep coastal towns safe from storms"
+        );
+
+        const hero3 = new Superhero(
+            "Shadow Swift",
+            "Super speed and stealth",
+            "Stop cyber-thieves before midnight"
+        );
+
+        const heroes = [hero1, hero2, hero3];
+
+        // 5. Use the DOM to display the cards when the button is clicked
+        const button = document.getElementById("generate-btn");
+        const container = document.getElementById("card-container");
+
+        button.addEventListener("click", function () {
+            let allCardsHTML = "";
+
+            for (let i = 0; i < heroes.length; i++) {
+                allCardsHTML += heroes[i].describeHero();
+            }
+
+            container.innerHTML = allCardsHTML;
+        });
+    </script>
+
+</body>
+
+</html>
