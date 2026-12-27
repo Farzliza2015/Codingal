@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+    <body style="text-align:center; background: aliceblue">
+        <h1>My Delivery Tracker</h1>
+        <button onclick="save()">Save Order</button>
+        <button onclick="start()">Start Delivery</button>
+    
+        <div id="json"></div>
+        <div id="item"></div>
+        <div id="price"></div>
+        <div id="status"></div>
+        div id="result"></div>
+    
+        <script>
+            let order = {
+                item: "Pizza", price: 5, shop:
+                    "My Snack Shop"
+            };
+
+            function save() {
+                let data = JSON.stringify(order);
+                let o = JSON.parse(data);
+                json.innerHTML = data;
+                item.innerHTML = o.item;
+                price.innerHTML = "$" + o.price;
+            }
+
+            function delay(ms) {
+                return new Promise(resolve =>
+                setTimeout(resolve, ms));
+            }
+
+            async function start() {
+                    status.innerHTML = "Order received!";
+                    setTimeout(() => status.innerHTML =
+                        "Preparing ... ", 1000);
+                    await delay(3000);
+                    status.innerHTML = "Out for delivery!";
+                    await delay(2000);
+                    result.innerHTML = "Order arrived!";
+            }
+        </script>
+    </body>
+</html>
