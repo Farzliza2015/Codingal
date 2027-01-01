@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Task Organizer</title>
+    <!-- Bootstrap 4.3.1 CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            padding: 30px 15px;
+        }
+
+        .card {
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        }
+
+        .output-box {
+            background-color: #ffffff;
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+            padding: 12px 15px;
+            margin-top: 12px;
+            font-weight: 500;
+            min-height: 48px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container" style="max-width: 750px;">
+        <h1 class="text-center mb-4">Daily Task Organizer</h1>
+
+        <!-- Section 1: Sort Task Names -->
+        <div class="card">
+            <div class="card-header bg-primary text-white font-weight-bold">
+                1. Sort Task Names (A to Z / Z to A)
+            </div>
+            <div class="card-body">
+                <p class="text-muted mb-2">Original Tasks:</p>
+                <div id="originalTasks" class="output-box mb-3"></div>
+                <button class="btn btn-primary mr-2" onclick="sortTasksAZ()">Sort A to Z</button>
+                <button class="btn btn-secondary" onclick="sortTasksZA()">Reverse (Z to A)</button>
+                <div id="sortedTasksOutput" class="output-box text-primary">Click a button to sort tasks...</div>
+            </div>
+        </div>
+
+        <!-- Section 2: Sort Task Times -->
+        <div class="card">
+            <div class="card-header bg-success text-white font-weight-bold">
+                2. Sort Task Times (Numbers)
+            </div>
+            <div class="card-body">
+                <p class="text-muted mb-2">Original Times (in minutes):</p>
+                <div id="originalTimes" class="output-box mb-3"></div>
+                <button class="btn btn-success mr-2" onclick="sortTimesAsc()">Shortest to Longest</button>
+                <button class="btn btn-dark" onclick="sortTimesDesc()">Longest to Shortest</button>
+                <div id="sortedTimesOutput" class="output-box text-success">Click a button to sort times...</div>
+            </div>
+        </div>
+
+        <!-- Section 3: Add Labels using map() -->
+        <div class="card">
+            <div class="card-header bg-info text-white font-weight-bold">
+                3. Format Times with map()
+            </div>
+            <div class="card-body">
+                <p class="text-muted mb-2">Use <code>map()</code> to add <strong>" minutes"</strong> to every time
+                    value:</p>
+                <button class="btn btn-info" onclick="addMinutesLabel()">Add "minutes" Label</button>
+                <div id="mappedTimesOutput" class="output-box text-info">Click the button to format times...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Starting arrays
+        const tasks = ["Read book", "Clean room", "Do homework", "Practice coding", "Bake cookies"];
+        const times = [45, 15, 60, 30, 10];
+
+        // Display original values on page load
+        document.getElementById("originalTasks").innerText = tasks.join(", ");
+        document.getElementById("originalTimes").innerText = times.join(", ");
+
+        // 1. Sort text values A to Z
+        function sortTasksAZ() {
+            const sorted = [...tasks].sort();
+            document.getElementById("sortedTasksOutput").innerText = "A to Z: " + sorted.join(", ");
+        }
+
+        // 2. Sort and reverse text values Z to A
+        function sortTasksZA() {
+            const reversed = [...tasks].sort().reverse();
+            document.getElementById("sortedTasksOutput").innerText = "Z to A: " + reversed.join(", ");
+        }
+
+        // 3. Sort numbers from shortest to longest (ascending)
+        function sortTimesAsc() {
+            const sorted = [...times].sort(function (a, b) {
+                return a - b;
+            });
+            document.getElementById("sortedTimesOutput").innerText = "Shortest to Longest: " + sorted.join(", ");
+        }
+
+        // 4. Sort numbers from longest to shortest (descending)
+        function sortTimesDesc() {
+            const sorted = [...times].sort(function (a, b) {
+                return b - a;
+            });
+            document.getElementById("sortedTimesOutput").innerText = "Longest to Shortest: " + sorted.join(", ");
+        }
+
+        // 5. Use map() to add " minutes" to every time value
+        function addMinutesLabel() {
+            const labeledTimes = times.map(function (time) {
+                return time + " minutes";
+            });
+            document.getElementById("mappedTimesOutput").innerText = labeledTimes.join(", ");
+        }
+    </script>
+
+</body>
+
+</html>
