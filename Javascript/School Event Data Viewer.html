@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Event Archive | Data Viewer</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Georgia, serif;
+      background-color: #121212;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 780px;
+      background-color: #ffffff;
+      color: #1c1917;
+      margin: 0 auto;
+      border-radius: 12px;
+      border-top: 8px solid #5c0a1b;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .header {
+      background-color: #1a1a1a;
+      color: #ffffff;
+      padding: 28px 32px;
+      border-bottom: 2px solid #c9a227;
+    }
+
+    .header h1 {
+      margin: 0 0 8px 0;
+      font-size: 28px;
+      letter-spacing: 1px;
+      color: #ffffff;
+    }
+
+    .header p {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      color: #d6d3d1;
+    }
+
+    .content {
+      padding: 28px 32px;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid #e7e5e4;
+      margin-bottom: 24px;
+    }
+
+    button {
+      background-color: #5c0a1b;
+      color: #ffffff;
+      border: 2px solid #5c0a1b;
+      border-radius: 6px;
+      padding: 12px 26px;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      font-weight: bold;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #3d0611;
+      border-color: #c9a227;
+    }
+
+    .status-pill {
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      font-weight: bold;
+      color: #5c0a1b;
+      background-color: #f8f1f3;
+      border: 1px solid #d6b6be;
+      padding: 8px 16px;
+      border-radius: 20px;
+    }
+
+    .grid {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .panel {
+      flex: 1;
+      min-width: 280px;
+      background-color: #fafaf9;
+      border: 1px solid #d6d3d1;
+      border-left: 5px solid #c9a227;
+      border-radius: 8px;
+      padding: 18px 20px;
+    }
+
+    .panel h2 {
+      margin: 0 0 12px 0;
+      font-size: 18px;
+      color: #5c0a1b;
+      border-bottom: 1px solid #e7e5e4;
+      padding-bottom: 8px;
+    }
+
+    #eventDetails {
+      font-family: Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.9;
+      margin: 0;
+      color: #292524;
+    }
+
+    #jsonOutput {
+      font-family: "Courier New", monospace;
+      font-size: 13px;
+      line-height: 1.6;
+      background-color: #1c1917;
+      color: #facc15;
+      padding: 14px;
+      border-radius: 6px;
+      word-wrap: break-word;
+      margin: 0;
+      min-height: 110px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div class="header">
+      <h1>School Event Archive</h1>
+      <p>Asynchronous JSON Loader &amp; Event Details Viewer</p>
+    </div>
+
+    <div class="content">
+
+      <div class="controls">
+        <button onclick="showSchoolEvent()">Fetch Event Data</button>
+        <div id="status" class="status-pill">Ready to load...</div>
+      </div>
+
+      <div class="grid">
+        <div class="panel">
+          <h2>Event Summary</h2>
+          <p id="eventDetails">Click "Fetch Event Data" to view the schedule and venue details.</p>
+        </div>
+
+        <div class="panel">
+          <h2>Raw JSON Output</h2>
+          <p id="jsonOutput">{ }</p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    // Callback function
+    function showLoadingMessage(message) {
+      document.getElementById("status").innerHTML = message;
+    }
+
+    // Promise in JavaScript
+    function fetchSchoolEventData(callback) {
+
+      callback("Fetching from server... Please wait.");
+
+      return new Promise(function(resolve) {
+
+        // Asynchronous JavaScript using setTimeout()
+        setTimeout(function() {
+
+          // JSON-style JavaScript object
+          let schoolEvent = {
+            eventName: "Annual Art & Craft Exhibition",
+            date: "14 February 2027",
+            time: "9:30 AM",
+            venue: "Multi Purpose Hall",
+            coordinator: "Ms. Thandar Htun",
+            participants: 85,
+            isRegistrationOpen: true
+          };
+
+          resolve(schoolEvent);
+
+        }, 2000);
+      });
+    }
+
+    // async/await in JavaScript
+    async function showSchoolEvent() {
+
+      let eventData = await fetchSchoolEventData(showLoadingMessage);
+
+      document.getElementById("status").innerHTML = "Loaded successfully!";
+
+      // JSON.stringify()
+      let jsonText = JSON.stringify(eventData);
+
+      // JSON.parse()
+      let parsedEvent = JSON.parse(jsonText);
+
+      // Build display message
+      let eventMessage = "";
+      eventMessage = eventMessage + "<strong>Event:</strong> " + parsedEvent.eventName + "<br>";
+      eventMessage = eventMessage + "<strong>Date:</strong> " + parsedEvent.date + "<br>";
+      eventMessage = eventMessage + "<strong>Time:</strong> " + parsedEvent.time + "<br>";
+      eventMessage = eventMessage + "<strong>Venue:</strong> " + parsedEvent.venue + "<br>";
+      eventMessage = eventMessage + "<strong>Coordinator:</strong> " + parsedEvent.coordinator + "<br>";
+      eventMessage = eventMessage + "<strong>Participants:</strong> " + parsedEvent.participants + "<br>";
+
+      if (parsedEvent.isRegistrationOpen === true) {
+        eventMessage = eventMessage + "<strong>Registration:</strong> Open";
+      } else {
+        eventMessage = eventMessage + "<strong>Registration:</strong> Closed";
+      }
+
+      document.getElementById("eventDetails").innerHTML = eventMessage;
+      document.getElementById("jsonOutput").innerHTML = jsonText;
+    }
+
+  </script>
+
+</body>
+</html>
