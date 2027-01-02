@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Text Fixer Tool</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+
+<body class="bg-light py-5">
+    <div class="container" style="max-width: 750px;">
+        <h1 class="text-center mb-4">Text Fixer Tool</h1>
+
+        <!-- Section 1: Data Type Checker -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <h5 class="card-title">1. Check Data Types (<code>typeof</code>)</h5>
+                <p class="text-muted small">Click a button to check the data type of a sample value.</p>
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                    <button class="btn btn-primary btn-sm" onclick="checkType('Hello')">"Hello"</button>
+                    <button class="btn btn-primary btn-sm" onclick="checkType(42)">42</button>
+                    <button class="btn btn-primary btn-sm" onclick="checkType(true)">true</button>
+                    <button class="btn btn-primary btn-sm" onclick="checkType(undefined)">undefined</button>
+                </div>
+                <div id="typeOutput" class="alert alert-secondary mb-0">Result will appear here.</div>
+            </div>
+        </div>
+
+        <!-- Section 2: Value Converter -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <h5 class="card-title">2. Convert Values</h5>
+                <div class="mb-3">
+                    <input type="text" id="convertInput" class="form-control"
+                        placeholder="Enter a number (e.g., 10 or 25)" value="10" />
+                </div>
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                    <button class="btn btn-success btn-sm" onclick="toNumber()">Convert to Number</button>
+                    <button class="btn btn-info btn-sm text-white" onclick="toStringVal()">Convert to Text
+                        (String)</button>
+                </div>
+                <div id="convertOutput" class="alert alert-secondary mb-0">Result will appear here.</div>
+            </div>
+        </div>
+
+        <!-- Section 3: Search and Replace -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <h5 class="card-title">3. Search and Replace</h5>
+                <div class="mb-2">
+                    <label class="form-label small mb-1">Sentence</label>
+                    <input type="text" id="sentenceInput" class="form-control"
+                        value="JavaScript is fun and JavaScript is powerful." />
+                </div>
+                <div class="row g-2 mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label small mb-1">Word to find</label>
+                        <input type="text" id="findInput" class="form-control" value="fun" />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label small mb-1">Replace with</label>
+                        <input type="text" id="replaceInput" class="form-control" value="awesome" />
+                    </div>
+                </div>
+                <button class="btn btn-warning btn-sm mb-3" onclick="searchAndReplace()">Search & Replace</button>
+                <div id="replaceOutput" class="alert alert-secondary mb-0">Result will appear here.</div>
+            </div>
+        </div>
+
+        <!-- Section 4: Try / Catch Error Handling -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <h5 class="card-title">4. Catch an Error Safely (<code>try / catch</code>)</h5>
+                <p class="text-muted small">Click the button to run code with an intentional error. The webpage will
+                    catch it instead of crashing.</p>
+                <button class="btn btn-danger btn-sm mb-3" onclick="runSafeError()">Test try / catch</button>
+                <div id="errorOutput" class="alert alert-secondary mb-0">Result will appear here.</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 1. Check data type using typeof
+        function checkType(value) {
+            const output = document.getElementById("typeOutput");
+            output.innerHTML = `Value: <strong>${value}</strong> | Type: <strong>${typeof value}</strong>`;
+        }
+
+        // 2. Convert text to number and number to text
+        function toNumber() {
+            const raw = document.getElementById("convertInput").value;
+            const num = Number(raw);
+            const output = document.getElementById("convertOutput");
+            if (isNaN(num) || raw.trim() === "") {
+                output.innerHTML = `<strong>"${raw}"</strong> cannot be converted to a valid number.`;
+            } else {
+                output.innerHTML = `Converted to number: <strong>${num}</strong> (type: <code>${typeof num}</code>). Adding 5 gives: <strong>${num + 5}</strong>`;
+            }
+        }
+
+        function toStringVal() {
+            const raw = document.getElementById("convertInput").value;
+            const str = String(raw);
+            const output = document.getElementById("convertOutput");
+            output.innerHTML = `Converted to text: <strong>"${str}"</strong> (type: <code>${typeof str}</code>). Joining with "5" gives: <strong>"${str + "5"}"</strong>`;
+        }
+
+        // 3. Search and replace text in a sentence
+        function searchAndReplace() {
+            const sentence = document.getElementById("sentenceInput").value;
+            const findWord = document.getElementById("findInput").value;
+            const replaceWord = document.getElementById("replaceInput").value;
+            const output = document.getElementById("replaceOutput");
+
+            const position = sentence.search(findWord);
+            if (position === -1) {
+                output.innerHTML = `Word <strong>"${findWord}"</strong> was not found.`;
+            } else {
+                const updated = sentence.replace(findWord, replaceWord);
+                output.innerHTML = `Found at index <strong>${position}</strong>.<br>Updated sentence: <strong>${updated}</strong>`;
+            }
+        }
+
+        // 4. Handle an error safely using try/catch
+        function runSafeError() {
+            const output = document.getElementById("errorOutput");
+            try {
+                // Calling a function that doesn't exist to trigger an error
+                nonExistentFunction();
+            } catch (err) {
+                output.className = "alert alert-danger mb-0";
+                output.innerHTML = `Error caught safely! <strong>${err.name}:</strong> ${err.message}`;
+            }
+        }
+    </script>
+</body>
+
+</html>
